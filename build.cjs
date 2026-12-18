@@ -1,5 +1,6 @@
 ﻿require('fs').mkdirSync('pack/extension',{recursive:true})
-for(const f of ['extension.vsixmanifest','[Content_Types].xml'])require('fs').copyFileSync(f,'pack/'+f)const fs=require('fs'),read=f=>JSON.parse(fs.readFileSync(f,'utf8')),write=(f,v)=>fs.writeFileSync(f,JSON.stringify(v))
+for(const f of ['extension.vsixmanifest','[Content_Types].xml'])require('fs').copyFileSync(f,'pack/'+f)
+const fs=require('fs'),read=f=>JSON.parse(fs.readFileSync(f,'utf8')),write=(f,v)=>fs.writeFileSync(f,JSON.stringify(v))
 const src=process.argv[2]+'/',app=process.argv[3]+'/',dst='pack/extension/'
 const loc=read(src+'package.json').contributes.localizations[0]
 Object.assign(loc,{languageId:'zh-x-en',languageName:'Chinese with English',localizedLanguageName:'中文（英文原文）'})
@@ -25,4 +26,5 @@ fs.mkdirSync(require('path').dirname(dst+t.path),{recursive:true});write(dst+t.p
 console.log(i,n,m)
 for(const f of ['LICENSE.md','ThirdPartyNotices.txt'])fs.copyFileSync(src+f,dst+f)
 write(dst+'package.json',{name:'bilingual-zh-en',publisher:'local',version:'1.0.0',displayName:'中文（英文原文）',engines:{vscode:'^1.151.0'},categories:['Language Packs'],contributes:{localizations:[loc]}})
+
 
